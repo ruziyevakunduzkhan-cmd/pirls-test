@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAYOT–PIRLS–TRANSFER | 4-sinf Funksional O‘qish Savodxonligi Diagnostikasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: { 50: '#f0f4f8', 100: '#d9e2ec', 700: '#243b53', 800: '#102a43', 900: '#0a192f' },
+            tealdeep: { 50: '#eefcf9', 100: '#c6f6eb', 600: '#0d9488', 700: '#0f766e', 800: '#115e59' },
+            cream: { 50: '#fdfcf8', 100: '#f7f4eb' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-navy-800 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-tealdeep-600 flex items-center justify-center font-extrabold text-lg shadow-inner shrink-0">
+          HPT
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight">HAYOT–PIRLS–TRANSFER</h1>
+          <p class="text-xs text-navy-100">4-sinf funksional o‘qish savodxonligi diagnostikasi (40 ballik)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="timerBadge" class="hidden bg-navy-900/80 border border-navy-700 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-semibold text-tealdeep-100">
+          ⏱ <span id="timerDisplay">00:00</span>
+        </div>
+        <span id="stepBadge" class="bg-tealdeep-700/80 px-3 py-1.5 rounded-xl text-xs font-semibold">
+          1 / 6-bosqich
+        </span>
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="w-full bg-navy-900 h-1.5">
+      <div id="progressBar" class="bg-tealdeep-600 h-1.5 transition-all duration-300" style="width: 16.6%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Alert Banner -->
+    <div id="alertBox" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-center justify-between gap-3 shadow-sm">
+      <span id="alertMessage">Iltimos, barcha maydonlarni to‘ldiring.</span>
+      <button type="button" onclick="hideAlert()" class="text-rose-600 hover:text-rose-900 font-bold px-2">✕</button>
+    </div>
+
+    <!-- STEP 1: Anonymous Registration -->
+    <section id="step1" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-tealdeep-50 text-tealdeep-800 text-xs font-bold uppercase tracking-wider">
+          Ilmiy-diagnostik tadqiqot · 4-sinf · 40 ballik tizim
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Salom, yosh kitobxon!</h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Bugun sen o‘qish va hayotiy vaziyatlarda to‘g‘ri qaror qabul qilish bo‘yicha qiziqarli topshiriqlarni bajarasan. Tadqiqot <strong>4 ta asosiy qismdan</strong> iborat:
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-4 rounded-2xl bg-cream-100 border border-amber-200/70">
+          <div class="font-bold text-navy-900 mb-1">A-KONTUR (16 BALL)</div>
+          <p class="text-slate-600">1 ta badiiy hikoya va 1 ta ilmiy-ommabop matn asosida 12 ta savol.</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-tealdeep-50 border border-tealdeep-100">
+          <div class="font-bold text-tealdeep-800 mb-1">B-KONTUR (24 BALL)</div>
+          <p class="text-slate-600">2 ta real hayotiy vaziyat (kutubxona va maktab bog‘i) bo‘yicha qaror va yangi vaziyatga ko‘chirish.</p>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-navy-50 border border-navy-100 text-xs sm:text-sm text-navy-800">
+        <strong>Qisqa yo‘riqnoma:</strong> Matnlarni shoshilmasdan, diqqat bilan o‘qi. Javoblarni <strong>o‘zing mustaqil</strong> bajarishing juda muhim. Familiyangni yozish shart emas — tadqiqot anonim o‘tkaziladi.
+      </div>
+
+      <form id="regForm" class="space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="schoolInput" class="block text-sm font-bold text-navy-900 mb-1.5">
+              Maktab raqami yoki nomi <span class="text-rose-600">*</span>
+            </label>
+            <input id="schoolInput" type="text" required placeholder="Masalan: 24-maktab"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-100 outline-none text-base transition" />
+          </div>
+
+          <div>
+            <label for="classInput" class="block text-sm font-bold text-navy-900 mb-1.5">
+              Sinfingiz <span class="text-rose-600">*</span>
+            </label>
+            <select id="classInput" onchange="updateCodePrefix()" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-navy-800 focus:ring-2 focus:ring-navy-100 outline-none text-base transition">
+              <option value="4-A">4-A sinf</option>
+              <option value="4-B">4-B sinf</option>
+              <option value="4-V">4-V sinf</option>
+              <option value="4-G">4-G sinf</option>
+              <option value="4-D">4-D sinf</option>
+              <option value="4-E">4-E sinf</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-bold text-navy-900 mb-1.5">
+              Jinsingiz <span class="text-rose-600">*</span>
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="gender" value="O‘g‘il bola" class="peer sr-only" required />
+                <div class="p-3 text-center rounded-xl border border-slate-300 peer-checked:bg-navy-800 peer-checked:text-white peer-checked:border-navy-800 font-semibold text-sm transition">
+                  👦 O‘g‘il bola
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="gender" value="Qiz bola" class="peer sr-only" />
+                <div class="p-3 text-center rounded-xl border border-slate-300 peer-checked:bg-tealdeep-700 peer-checked:text-white peer-checked:border-tealdeep-700 font-semibold text-sm transition">
+                  👧 Qiz bola
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="codeInput" class="block text-sm font-bold text-navy-900 mb-1.5">
+              O‘quvchi anonim kodi (avtomatik) <span class="text-rose-600">*</span>
+            </label>
+            <input id="codeInput" type="text" required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-cream-50 focus:border-navy-800 focus:ring-2 focus:ring-navy-100 outline-none text-base font-bold text-navy-800 transition" />
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <button type="submit"
+            class="w-full py-4 px-6 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+            <span>Testni boshlash</span>
+            <span>→</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 2: Contour A - Text 1 (Literary Passage, 8 points) -->
+    <section id="step2" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <span class="px-3 py-1 rounded-full bg-navy-100 text-navy-800 text-xs font-bold">
+            A-KONTUR · 1-MATN (Badiiy matn · 8 ball)
+          </span>
+          <span class="text-xs text-slate-500 font-medium">PIRLS o‘qib tushunish</span>
+        </div>
+
+        <article class="bg-cream-100/80 rounded-2xl p-5 sm:p-6 border border-amber-200/60 space-y-3 leading-relaxed text-slate-800 text-base">
+          <h3 class="text-xl font-extrabold text-navy-900">Chumchuq va keksa bog‘bon</h3>
+          <p>
+            Kuzning salqin kunlaridan birida keksa bog‘bon Salim bobo bog‘dagi olma daraxtlarini qishga tayyorlayotgan edi. To‘satdan shoxlar orasidan zaif chirqillagan ovoz eshitildi. Salim bobo yaqinroq borib, qanoti lat yegan kichkina chumchuqni ko‘rdi. Chumchuq uchishga harakat qilar, ammo har safar yumshoq xazonlar ustiga yiqilib tushardi.
+          </p>
+          <p>
+            Bobo uni avaylab kaftiga oldi va uyiga olib kirdi. Qanotiga yupqa taxtakach bog‘lab, issiq pechka yonidagi savatchaga joylashtirdi. Har kuni tongda chumchuqqa tariq donlari va iliq suv berdi. Chumchuq avvaliga odamdan cho‘chib turdi, lekin bir haftadan so‘ng boboning kaftidan qo‘rqmay don cho‘qiydigan bo‘ldi.
+          </p>
+          <p>
+            Bahor kelib, qorlar erigach, chumchuqning qanoti butunlay tuzaldi. Salim bobo derazani ochdi. Chumchuq avval deraza tokchasiga qo‘ndi, bir zum ortiga qayrilib boboga qaradi-da, ko‘k osmonga parvoz qildi. Ammo u bog‘ni tark etmadi: yoz bo‘yi Salim boboning olma daraxtlarini zararli hasharotlardan tozalab, har tong deraza yonida yoqimli sayrab turdi.
+          </p>
+        </article>
+      </div>
+
+      <!-- 6 Questions for Text 1 (4 x 1pt + 2 x 2pt = 8 pts) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+        <h3 class="text-lg font-extrabold text-navy-900">1-matn bo‘yicha savollar (6 ta savol)</h3>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">1. Salim bobo chumchuqni qaysi faslda topib oldi? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q1" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Bahorda, qorlar eriy boshlaganda</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q1" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Kuzning salqin kunlaridan birida</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q1" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Yozning issiq kunida</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">2. Salim bobo chumchuqning qanoti tuzalishi uchun nima qildi? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q2" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Qanotiga yupqa taxtakach bog‘lab, issiq savatchaga joylashtirdi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q2" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Uni daraxt shoxidagi uyasiga qaytarib qo‘ydi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q2" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Darhol qo‘shni qishloqdagi shifokorga olib bordi</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">3. Nima uchun chumchuq bir haftadan so‘ng boboning kaftidan qo‘rqmay don cho‘qiydigan bo‘ldi? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q3" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Savatchada boshqa don qolmagani uchun</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q3" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Boboning har kungi mehribonligi va g‘amxo‘rligiga ishongani uchun</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q3" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Qanoti o‘sha kuniyoq tuzalib ketgani uchun</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">4. Chumchuq deraza tokchasida bir zum ortiga qayrilib qaraganida nimani his qilgan? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q4" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Tashqariga uchib chiqishdan qo‘rqqan</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q4" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) O‘zini qutqargan bog‘bonga minnatdorlik bildirgan</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q4" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Savatchasini unutib qoldirganini eslagan</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">5. Hikoyaning asosiy g‘oyasi qaysi javobda eng to‘g‘ri ifodalangan? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(2 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q5" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Qushlarni qishda faqat tariq doni bilan boqish kerak</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q5" value="2" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Tabiatga qilingan ezgulik va g‘amxo‘rlik albatta yaxshilik bo‘lib qaytadi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q5" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Olma daraxtlarini kuzda albatta kesish zarur</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">6. Muallif hikoya oxirida chumchuqning bog‘dagi hasharotlarni tozalaganini yozish orqali nimani ko‘rsatmoqchi? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(2 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q6" value="2" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Kichkina qush ham o‘z mehnati bilan bog‘bonga katta foyda keltira olishini</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q6" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Chumchuq boshqa bog‘larga uchib borishga erinib qolganini</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t1_q6" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Salim bobo bog‘ga umuman qaramay qo‘yganini</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-end">
+          <button type="button" onclick="submitText1()"
+            class="w-full sm:w-auto py-3.5 px-8 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-base shadow transition">
+            Keyingi matnga o‘tish (2-matn) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Contour A - Text 2 (Informational Passage + Table, 8 points) -->
+    <section id="step3" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <span class="px-3 py-1 rounded-full bg-tealdeep-100 text-tealdeep-800 text-xs font-bold">
+            A-KONTUR · 2-MATN (Ilmiy-ommabop matn · 8 ball)
+          </span>
+          <span class="text-xs text-slate-500 font-medium">PIRLS axborot matnini tushunish</span>
+        </div>
+
+        <article class="bg-navy-50/70 rounded-2xl p-5 sm:p-6 border border-navy-100 space-y-4 leading-relaxed text-slate-800 text-base">
+          <h3 class="text-xl font-extrabold text-navy-900">Asalarilarning g‘aroyib hayoti va asal siri</h3>
+          <p>
+            Asalarilar yer yuzidagi eng mehnatkash hasharotlardan biridir. Bitta asalari oilasida o‘n minglab ishchi arilar, bitta ona ari va bir nechta erkak arilar yashaydi. Ishchi arilar guldan-gulga qo‘nib, gul shirasini (nektarni) yig‘adi va uni uyadagi mum katakchalarga joylashtiradi.
+          </p>
+          <p>
+            Bir kilogramm toza asal tayyorlash uchun asalarilar taxminan <strong>4 millionta gulga</strong> qo‘nishi va jami 100 ming kilometrdan ortiq masofani uchib o‘tishi kerak bo‘ladi. Bundan tashqari, asalarilar o‘simliklarni changlatib, olma, gilos, bodom va poliz ekinlarining mo‘l hosil berishiga beqiyos hissa qo‘shadi.
+          </p>
+
+          <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-navy-800 text-white">
+                  <th class="p-3">Asal turi</th>
+                  <th class="p-3">Qaysi o‘simlikdan olinadi?</th>
+                  <th class="p-3">Asosiy foydali xususiyati</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-3 font-bold">Jo‘ka (lipa) asali</td>
+                  <td class="p-3">Jo‘ka daraxti gullaridan</td>
+                  <td class="p-3">Shamollash va yo‘talni yumshatishga yordam beradi</td>
+                </tr>
+                <tr class="bg-slate-50/70">
+                  <td class="p-3 font-bold">Tog‘ giyohlari asali</td>
+                  <td class="p-3">Tog‘dagi dorivor o‘tlar gulidan</td>
+                  <td class="p-3">Immunitetni mustahkamlaydi, quvvat beradi</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold">Paxta asali</td>
+                  <td class="p-3">G‘o‘za gullaridan</td>
+                  <td class="p-3">Tez qotadi, vitamin va minerallarga boy</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- 6 Questions for Text 2 (4 x 1pt + 2 x 2pt = 8 pts) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+        <h3 class="text-lg font-extrabold text-navy-900">2-matn bo‘yicha savollar (6 ta savol)</h3>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">7. Bir kilogramm asal tayyorlash uchun asalarilar nechta gulga qo‘nishi kerak? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q1" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) 100 mingta gulga</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q1" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Taxminan 4 millionta gulga</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q1" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) O‘n mingta gulga</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">8. Jadvalga ko‘ra, shamollash va yo‘talni yumshatishga qaysi asal ko‘proq yordam beradi? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q2" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Jo‘ka (lipa) asali</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q2" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Paxta asali</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q2" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Tog‘ giyohlari asali</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">9. Agar tabiatda asalarilar keskin kamayib ketsa, qishloq xo‘jaligida nima yuz beradi? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q3" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Olma va gilos daraxtlari tezroq o‘sa boshlaydi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q3" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) O‘simliklar yaxshi changlanmaydi va meva-sabzavot hosili kamayadi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q3" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Gullarda nektar ko‘payib, asal o‘z-o‘zidan hosil bo‘ladi</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">10. Ishchi arilar guldan yig‘gan nektarni qayerga joylashtiradi? <span class="text-xs font-normal text-slate-500">(1 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q4" value="1" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Uyadagi mum katakchalarga</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q4" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Daraxt yaproqlari ostiga</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q4" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Yer ostidagi chuqurchalarga</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">11. Matn va jadvaldagi ma’lumotlarni birlashtirib ayting: nima uchun toza tabiiy asal qimmatli mahsulot hisoblanadi? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(2 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q5" value="2" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Uni tayyorlash juda katta mehnat talab qiladi va u salomatlik uchun ko‘plab shifobaxsh xususiyatlarga ega</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q5" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Chunki asal faqat qish faslida bitta daraxtdan yig‘iladi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q5" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Chunki u barcha kasalliklarni bir kunda davolaydi</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">12. Muallif ushbu matnga jadvalni nima maqsadda qo‘shgan? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(2 ball)</span></p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q6" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">A) Asalarilar nechta kilometr uchishini ko‘rsatish uchun</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q6" value="2" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">B) Turli asal navlarining manbai va foydasini qisqa va aniq taqqoslash uchun</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="t2_q6" value="0" class="w-4 h-4 text-navy-800" />
+              <span class="text-sm sm:text-base">D) Matn hajmini sun’iy ravishda kattalashtirish uchun</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-between gap-3">
+          <button type="button" onclick="navigateToStep(2)"
+            class="py-3.5 px-6 rounded-2xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm sm:text-base transition">
+            ← Orqaga
+          </button>
+          <button type="button" onclick="submitText2()"
+            class="flex-1 sm:flex-initial py-3.5 px-8 rounded-2xl bg-tealdeep-700 hover:bg-tealdeep-800 text-white font-bold text-base shadow transition">
+            Hayotiy keyslarga o‘tish (1-keys) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Contour B - Case 1 (Library Visit, 12 points) -->
+    <section id="step4" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <span class="px-3 py-1 rounded-full bg-tealdeep-50 text-tealdeep-800 border border-tealdeep-100 text-xs font-bold">
+            B-KONTUR · 1-KEYS (12 ball)
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Hayotiy qaror va transfer</span>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/90 border border-amber-200 text-slate-800 space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Hayotiy vaziyat</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-navy-900">«Maktab kutubxonasiga tashrif»</h3>
+          <p class="text-sm sm:text-base leading-relaxed">
+            4-sinf o‘quvchisi <strong>Aziza</strong> juma kuni darsdan keyin (soat <strong>13:15</strong> da) maktab kutubxonasidan ensiklopediya olib, o‘qish zalida 30 daqiqa dars tayyorlamoqchi. Quyidagi ikkita e’lonni diqqat bilan o‘qib, Azizaga to‘g‘ri qaror qabul qilishga yordam ber.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-navy-50 border border-navy-100 space-y-2.5 text-sm">
+            <div class="font-extrabold text-navy-900 text-base">📌 1-manba: Kutubxona ish jadvali</div>
+            <ul class="space-y-1.5 text-slate-700">
+              <li><strong>Dushanba – Payshanba:</strong> 08:30 – 16:30</li>
+              <li><strong>Juma:</strong> 08:30 – 13:00 (13:00 dan sanitariya soati)</li>
+              <li><strong>Shanba:</strong> 09:00 – 14:00</li>
+              <li><strong>Yakshanba:</strong> Dam olish kuni</li>
+              <li class="text-rose-700 font-semibold pt-1">⚠ Sanitariya soatida kitob berilmaydi va o‘qish zali yopiq bo‘ladi.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-tealdeep-50/70 border border-tealdeep-100 space-y-2.5 text-sm">
+            <div class="font-extrabold text-tealdeep-800 text-base">📋 2-manba: Kitob olish qoidalari</div>
+            <ul class="space-y-1.5 text-slate-700">
+              <li>1. Uyga faqat badiiy kitoblar 10 kunga beriladi.</li>
+              <li>2. <strong>Ensiklopediya va lug‘atlar</strong> uyga berilmaydi — ulardan faqat o‘qish zalida foydalanish mumkin.</li>
+              <li>3. Kitob olish uchun o‘quvchi guvohnomasi bo‘lishi shart.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">
+            13. Aziza juma kuni soat 13:15 da kutubxonaga borsa, maqsadiga erisha oladimi? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(3 ball)</span>
+          </p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c1_q1" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">A) Ha, chunki kutubxona soat 16:30 gacha ishlaydi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c1_q1" value="3" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">B) Yo‘q, chunki juma kuni soat 13:00 dan sanitariya soati boshlanib, zal yopiladi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c1_q1" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">D) Ha, ensiklopediyani uyiga olib ketishi mumkin</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">
+            14. Azizaga eng to‘g‘ri amaliy maslahat qaysi? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(3 ball)</span>
+          </p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c1_q2" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">A) Yakshanba kuni borib ensiklopediyani 10 kunga uyiga olishi kerak</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c1_q2" value="3" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">B) Guvohnomasini olib, shanba kuni 09:00–14:00 oralig‘ida yoki dushanba–payshanba kunlari borib o‘qish zalida ishlashi kerak</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c1_q2" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">D) Juma kuni soat 13:30 da guvohnomasiz borishi kerak</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="c1_open1" class="block font-bold text-slate-900 text-sm sm:text-base">
+            15. Dalillash: Nima uchun Aziza ensiklopediyani uyiga olib keta olmaydi? E’londagi 2 ta qoidaga tayanib tushuntirib yoz: <span class="text-xs font-normal text-tealdeep-700 font-semibold">(0–3 ball)</span>
+          </label>
+          <textarea id="c1_open1" rows="3" placeholder="Javobingni shu yerga yoz..."
+            class="w-full p-4 rounded-2xl border border-slate-300 focus:border-tealdeep-700 focus:ring-2 focus:ring-tealdeep-100 outline-none text-sm sm:text-base transition"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label for="c1_open2" class="block font-bold text-slate-900 text-sm sm:text-base">
+            16. Yangi vaziyatga ko‘chirish (Transfer): Tasavvur qil, sen sinfdoshlaring bilan shanba kuni «Bolalar tabiat muzeyi»ga bormoqchisan. Muammo chiqmasligi uchun muzey eshigidagi e’londan qaysi 3 ta muhim ma’lumotni oldindan tekshirib olasan? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(0–3 ball)</span>
+          </label>
+          <textarea id="c1_open2" rows="3" placeholder="1) ... 2) ... 3) ..."
+            class="w-full p-4 rounded-2xl border border-slate-300 focus:border-tealdeep-700 focus:ring-2 focus:ring-tealdeep-100 outline-none text-sm sm:text-base transition"></textarea>
+        </div>
+
+        <div class="pt-3 flex justify-between gap-3">
+          <button type="button" onclick="navigateToStep(3)"
+            class="py-3.5 px-6 rounded-2xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm sm:text-base transition">
+            ← Orqaga
+          </button>
+          <button type="button" onclick="submitCase1()"
+            class="flex-1 sm:flex-initial py-3.5 px-8 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-base shadow transition">
+            Oxirgi keysga o‘tish (2-keys) →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: Contour B - Case 2 (School Garden Saplings, 12 points) + Honesty Filter -->
+    <section id="step5" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <span class="px-3 py-1 rounded-full bg-tealdeep-50 text-tealdeep-800 border border-tealdeep-100 text-xs font-bold">
+            B-KONTUR · 2-KEYS (12 ball)
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Ko‘p formatli jadval va transfer</span>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-tealdeep-50/70 border border-tealdeep-100 text-slate-800 space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-tealdeep-800">Hayotiy vaziyat</div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-navy-900">«Maktab bog‘iga ko‘chat ekish»</h3>
+          <p class="text-sm sm:text-base leading-relaxed">
+            4-sinf o‘quvchilari maktab hovlisining <strong>soya tushadigan va suv kamroq boradigan</strong> burchagiga 1 ta mevali ko‘chat ekishmoqchi. Bog‘bonning eslatmasi va ko‘chatlar jadvalini o‘rganib, eng mos ko‘chatni tanla.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream-100 border border-amber-200/70 text-sm text-slate-800">
+          <strong>Bog‘bon eslatmasi:</strong> «Yangi ekilgan ko‘chat kuchli shamol va soyada qurib qolmasligi uchun uning yorug‘likka talabi va sug‘orish tartibini joy sharoitiga qarab tanlash kerak. Suv kam joyga ko‘p suv talab qiladigan ko‘chat ekilsa, u qurib qoladi».
+        </div>
+
+        <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-navy-800 text-white">
+                <th class="p-3">Ko‘chat nomi</th>
+                <th class="p-3">Yorug‘likka talabi</th>
+                <th class="p-3">Sug‘orish tartibi</th>
+                <th class="p-3">Hosilga kirishi</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-3 font-bold">Olma ko‘chati</td>
+                <td class="p-3">Faqat quyoshli joy</td>
+                <td class="p-3">Haftasiga 3 marta (ko‘p suv)</td>
+                <td class="p-3">3 yildan keyin</td>
+              </tr>
+              <tr class="bg-slate-50/70">
+                <td class="p-3 font-bold">Bodom ko‘chati</td>
+                <td class="p-3">Yarim soya joyga chidamli</td>
+                <td class="p-3">10 kunda 1 marta (kam suv)</td>
+                <td class="p-3">4 yildan keyin</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold">Gilos ko‘chati</td>
+                <td class="p-3">Faqat quyoshli joy</td>
+                <td class="p-3">Haftasiga 2 marta</td>
+                <td class="p-3">3 yildan keyin</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">
+            17. Maktab hovlisining soya va suvi kam burchagiga qaysi ko‘chatni ekish eng to‘g‘ri? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(3 ball)</span>
+          </p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c2_q1" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">A) Olma ko‘chati</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c2_q1" value="3" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">B) Bodom ko‘chati</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c2_q1" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">D) Gilos ko‘chati</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-bold text-slate-900 text-sm sm:text-base">
+            18. Agar o‘quvchilar shu joyga gilos ko‘chatini ekishsa, qanday muammo kelib chiqadi? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(3 ball)</span>
+          </p>
+          <div class="grid gap-2">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c2_q2" value="3" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">A) Gilos quyosh va ko‘p suv talab qilgani uchun soyada va suvsizlikda qurib qoladi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c2_q2" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">B) Gilos 1 yilda meva berib, joy yetmay qoladi</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+              <input type="radio" name="c2_q2" value="0" class="w-4 h-4 text-tealdeep-700" />
+              <span class="text-sm sm:text-base">D) Hech qanday muammo bo‘lmaydi</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="c2_open1" class="block font-bold text-slate-900 text-sm sm:text-base">
+            19. Dalillash: Tanlagan ko‘chating nima uchun aynan shu joyga mos kelishini jadvaldagi 2 ta ko‘rsatkich bilan asoslab yoz: <span class="text-xs font-normal text-tealdeep-700 font-semibold">(0–3 ball)</span>
+          </label>
+          <textarea id="c2_open1" rows="3" placeholder="Javobingni shu yerga yoz..."
+            class="w-full p-4 rounded-2xl border border-slate-300 focus:border-tealdeep-700 focus:ring-2 focus:ring-tealdeep-100 outline-none text-sm sm:text-base transition"></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <label for="c2_open2" class="block font-bold text-slate-900 text-sm sm:text-base">
+            20. Yangi vaziyatga ko‘chirish (Transfer): Uyingizdagi deraza tokchasiga (quyosh tushadigan joyga) xona guli sotib olmoqchisan. Do‘kondagi gul yorlig‘idan qaysi 2 ta ma’lumotni o‘qib tekshirasan va nima uchun? <span class="text-xs font-normal text-tealdeep-700 font-semibold">(0–3 ball)</span>
+          </label>
+          <textarea id="c2_open2" rows="3" placeholder="Javobingni shu yerga yoz..."
+            class="w-full p-4 rounded-2xl border border-slate-300 focus:border-tealdeep-700 focus:ring-2 focus:ring-tealdeep-100 outline-none text-sm sm:text-base transition"></textarea>
+        </div>
+
+        <!-- Mandatory Integrity / Honesty Filter -->
+        <div class="p-5 rounded-2xl bg-navy-50 border border-navy-200 space-y-3">
+          <p class="font-extrabold text-navy-900 text-sm sm:text-base">
+            🔒 Halollik nazorati: Topshiriqlarni kim bajardi? <span class="text-rose-600">*</span>
+          </p>
+          <p class="text-xs text-slate-600">
+            To‘g‘ri javobni tanlash tadqiqot aniqligi uchun juda muhim (bu bahoga ta’sir qilmaydi):
+          </p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="honesty" value="1 - Mustaqil" class="peer sr-only" />
+              <div class="p-3.5 rounded-xl border border-slate-300 bg-white peer-checked:bg-tealdeep-700 peer-checked:text-white peer-checked:border-tealdeep-700 font-semibold text-sm text-center transition">
+                ✅ O‘zim mustaqil bajardim
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="honesty" value="2 - Yordam bilan" class="peer sr-only" />
+              <div class="p-3.5 rounded-xl border border-slate-300 bg-white peer-checked:bg-amber-600 peer-checked:text-white peer-checked:border-amber-600 font-semibold text-sm text-center transition">
+                🤝 Kattalar biroz yordam berdi
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-3 flex justify-between gap-3">
+          <button type="button" onclick="navigateToStep(4)"
+            class="py-3.5 px-6 rounded-2xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-sm sm:text-base transition">
+            ← Orqaga
+          </button>
+          <button type="button" onclick="finishAssessment()"
+            class="flex-1 sm:flex-initial py-4 px-8 rounded-2xl bg-tealdeep-700 hover:bg-tealdeep-800 text-white font-extrabold text-base sm:text-lg shadow-md transition">
+            Testni yakunlash va yuborish ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 6: Results & Automatic Google Sheets Sync -->
+    <section id="step6" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 rounded-2xl bg-tealdeep-100 text-tealdeep-800 mx-auto flex items-center justify-center text-3xl font-extrabold">
+          🎉
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Barakalla! Tadqiqot yakunlandi</h2>
+        <p id="summaryStudentInfo" class="text-sm text-slate-500 font-medium"></p>
+      </div>
+
+      <!-- Cloud Sync Status Banner -->
+      <div id="syncStatusBox" class="rounded-2xl p-4 text-sm font-bold border bg-navy-50 border-navy-100 text-navy-800 text-center">
+        ⏳ Natijalar tadqiqotchining Google Sheets jadvaliga yuborilmoqda...
+      </div>
+
+      <div id="retrySyncWrap" class="hidden text-center">
+        <button type="button" onclick="retryCloudSync()"
+          class="py-2.5 px-5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm transition">
+          🔄 Qayta yuborish (Google Sheets)
+        </button>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-navy-50 border border-navy-100 text-center space-y-1">
+          <div class="text-xs font-bold uppercase text-navy-700">A-kontur (PIRLS)</div>
+          <div class="text-3xl font-extrabold text-navy-900"><span id="resPirlsTotal">0</span> <span class="text-base font-normal text-slate-500">/ 16</span></div>
+          <div class="text-xs text-slate-500">1-matn: <span id="resPirls1">0</span>/8 · 2-matn: <span id="resPirls2">0</span>/8</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-tealdeep-50 border border-tealdeep-100 text-center space-y-1">
+          <div class="text-xs font-bold uppercase text-tealdeep-800">B-kontur (Avto-ball)</div>
+          <div class="text-3xl font-extrabold text-tealdeep-800"><span id="resCaseAutoTotal">0</span> <span class="text-base font-normal text-slate-500">/ 12</span></div>
+          <div class="text-xs text-slate-500">+ 4 ta yozma javob (0–12 ball)</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-cream-100 border border-amber-200/70 text-center space-y-1">
+          <div class="text-xs font-bold uppercase text-amber-800">Umumiy sarflangan vaqt</div>
+          <div class="text-3xl font-extrabold text-navy-900" id="resTotalTime">00:00</div>
+          <div class="text-xs text-slate-500" id="resHonestyTag">—</div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 pt-2">
+        <button type="button" onclick="downloadSingleCSV()"
+          class="w-full py-3.5 px-5 rounded-2xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-sm sm:text-base shadow transition flex items-center justify-center gap-2">
+          <span>📥 Natijani (.CSV) yuklab olish</span>
+        </button>
+        <button type="button" onclick="copyTelegramSummary()"
+          class="w-full py-3.5 px-5 rounded-2xl bg-tealdeep-700 hover:bg-tealdeep-800 text-white font-bold text-sm sm:text-base shadow transition flex items-center justify-center gap-2">
+          <span>📋 Telegramga yuborish uchun nusxalash</span>
+        </button>
+      </div>
+
+      <div class="text-center pt-2">
+        <button type="button" onclick="resetForNextStudent()"
+          class="text-xs sm:text-sm font-bold text-slate-500 hover:text-navy-800 underline">
+          + Keyingi o‘quvchi uchun yangidan boshlash
+        </button>
+      </div>
+    </section>
+
+    <!-- RESEARCHER / TEACHER ADMIN MODAL -->
+    <section id="adminPanel" class="hidden bg-white rounded-3xl shadow-lg border border-slate-300 p-6 sm:p-8 space-y-6 mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-tealdeep-700">Tadqiqotchi boshqaruv paneli</span>
+          <h3 class="text-xl font-extrabold text-navy-900">Yig‘ilgan ma’lumotlar va ochiq javoblarni baholash</h3>
+        </div>
+        <button type="button" onclick="closeAdminPanel()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          Yopish ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-3.5 rounded-2xl bg-navy-50">
+          <div class="text-xs text-slate-500">Jami yozuvlar</div>
+          <div id="statCount" class="text-2xl font-extrabold text-navy-900">0</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-tealdeep-50">
+          <div class="text-xs text-slate-500">Mustaqil yechganlar</div>
+          <div id="statCleanCount" class="text-2xl font-extrabold text-tealdeep-800">0</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-cream-100">
+          <div class="text-xs text-slate-500">O‘rtacha PIRLS (16)</div>
+          <div id="statAvgPirls" class="text-2xl font-extrabold text-navy-900">0.0</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50">
+          <div class="text-xs text-slate-500">O‘rtacha Transfer (24)</div>
+          <div id="statAvgTransfer" class="text-2xl font-extrabold text-amber-800">0.0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button type="button" onclick="exportAllCSV()"
+          class="py-3 px-5 rounded-xl bg-tealdeep-700 hover:bg-tealdeep-800 text-white font-bold text-sm shadow">
+          📥 Barcha bazani Excel/SPSS (.CSV) yuklash
+        </button>
+        <button type="button" onclick="clearAllRecords()"
+          class="py-3 px-5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm">
+          🗑 Lokal xotirani tozalash
+        </button>
+      </div>
+
+      <div id="recordsList" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <span>© 2026 «HAYOT–PIRLS–TRANSFER» Ilmiy-diagnostik platformasi (40 ballik model)</span>
+    <button type="button" onclick="openAdminPrompt()" class="text-slate-400 hover:text-navy-800 font-semibold underline">
+      Tadqiqotchi paneli (PIN: 2026)
+    </button>
+  </footer>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 bg-navy-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-xl">
+      <h3 class="text-lg font-extrabold text-navy-900">Tadqiqotchi kirishi</h3>
+      <p class="text-xs text-slate-500">Natijalar bazasini ko‘rish va 0–3 ballik rubrika bo‘yicha baholash uchun PIN-kodni kiriting (standart: <strong>2026</strong>):</p>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="PIN-kod"
+        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center font-mono text-lg tracking-widest outline-none focus:border-navy-800" />
+      <div class="flex gap-2">
+        <button type="button" onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 font-bold text-sm text-slate-700">Bekor qilish</button>
+        <button type="button" onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl bg-navy-800 font-bold text-sm text-white">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'hpt_pirls_transfer_v2_records';
+    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbw8n5x8INvModTuiobMG4zIdgTvpRuukWZZZS5El_LNzmv5e5I65esITr7ZxF-NS2R_rw/exec';
+
+    let timerInterval = null;
+    let totalSeconds = 0;
+    let stepStartTime = 0;
+    let latestSubmission = null;
+
+    const currentSession = {
+      id: '',
+      timestamp: '',
+      school: '',
+      grade: '4-A',
+      gender: '',
+      studentId: '',
+      honesty: '',
+      pirls1: 0,
+      pirls2: 0,
+      pirlsTotal: 0,
+      case1Auto: 0,
+      case2Auto: 0,
+      case1Open1: '',
+      case1Open2: '',
+      case2Open1: '',
+      case2Open2: '',
+      r1_1: 0,
+      r1_2: 0,
+      r2_1: 0,
+      r2_2: 0,
+      timeText1: 0,
+      timeText2: 0,
+      timeCase1: 0,
+      timeCase2: 0,
+      totalTime: 0
+    };
+
+    function generateSuggestedCode() {
+      const clsEl = document.getElementById('classInput');
+      const clsPrefix = clsEl ? clsEl.value.replace('-', '') : '4A';
+      const randomPart = Math.floor(1000 + Math.random() * 9000);
+      return `${clsPrefix}-${randomPart}`;
+    }
+
+    function updateCodePrefix() {
+      const codeInput = document.getElementById('codeInput');
+      if (codeInput) {
+        codeInput.value = generateSuggestedCode();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCodePrefix();
+    });
+
+    function showAlert(msg) {
+      const box = document.getElementById('alertBox');
+      document.getElementById('alertMessage').textContent = msg;
+      box.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function hideAlert() {
+      document.getElementById('alertBox').classList.add('hidden');
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startGlobalTimer() {
+      document.getElementById('timerBadge').classList.remove('hidden');
+      totalSeconds = 0;
+      stepStartTime = Date.now();
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        totalSeconds++;
+        document.getElementById('timerDisplay').textContent = formatTime(totalSeconds);
+      }, 1000);
+    }
+
+    function navigateToStep(stepNum) {
+      hideAlert();
+      for (let i = 1; i <= 6; i++) {
+        document.getElementById(`step${i}`).classList.add('hidden');
+      }
+      document.getElementById(`step${stepNum}`).classList.remove('hidden');
+      document.getElementById('stepBadge').textContent = `${stepNum} / 6-bosqich`;
+      document.getElementById('progressBar').style.width = `${(stepNum / 6) * 100}%`;
+      stepStartTime = Date.now();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Step 1: Registration
+    document.getElementById('regForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const school = document.getElementById('schoolInput').value.trim();
+      const grade = document.getElementById('classInput').value;
+      const code = document.getElementById('codeInput').value.trim();
+      const genderEl = document.querySelector('input[name="gender"]:checked');
+
+      if (!school || !code || !genderEl) {
+        showAlert('Iltimos, maktab raqami, jinsingiz va o‘quvchi kodini kiriting.');
+        return;
+      }
+
+      currentSession.id = 'REC_' + Date.now();
+      currentSession.timestamp = new Date().toISOString();
+      currentSession.school = school;
+      currentSession.grade = grade;
+      currentSession.gender = genderEl.value;
+      currentSession.studentId = code;
+
+      startGlobalTimer();
+      navigateToStep(2);
+    });
+
+    // Step 2: Submit Text 1
+    function submitText1() {
+      let score = 0;
+      for (let i = 1; i <= 6; i++) {
+        const selected = document.querySelector(`input[name="t1_q${i}"]:checked`);
+        if (!selected) {
+          showAlert(`Iltimos, 1-matn bo‘yicha ${i}-savolga javob belgilang.`);
+          return;
+        }
+        score += parseInt(selected.value, 10);
+      }
+      currentSession.pirls1 = score;
+      currentSession.timeText1 = Math.max(1, Math.round((Date.now() - stepStartTime) / 1000));
+      navigateToStep(3);
+    }
+
+    // Step 3: Submit Text 2
+    function submitText2() {
+      let score = 0;
+      for (let i = 1; i <= 6; i++) {
+        const selected = document.querySelector(`input[name="t2_q${i}"]:checked`);
+        if (!selected) {
+          showAlert(`Iltimos, 2-matn bo‘yicha ${i + 6}-savolga javob belgilang.`);
+          return;
+        }
+        score += parseInt(selected.value, 10);
+      }
+      currentSession.pirls2 = score;
+      currentSession.pirlsTotal = currentSession.pirls1 + currentSession.pirls2;
+      currentSession.timeText2 = Math.max(1, Math.round((Date.now() - stepStartTime) / 1000));
+      navigateToStep(4);
+    }
+
+    // Step 4: Submit Case 1
+    function submitCase1() {
+      const q1 = document.querySelector('input[name="c1_q1"]:checked');
+      const q2 = document.querySelector('input[name="c1_q2"]:checked');
+      const open1 = document.getElementById('c1_open1').value.trim();
+      const open2 = document.getElementById('c1_open2').value.trim();
+
+      if (!q1 || !q2) {
+        showAlert('Iltimos, 13- va 14-savollarga javob tanlang.');
+        return;
+      }
+      if (open1.length < 3 || open2.length < 3) {
+        showAlert('Iltimos, 15- va 16-savollarga qisqacha yozma javob kiriting.');
+        return;
+      }
+
+      currentSession.case1Auto = parseInt(q1.value, 10) + parseInt(q2.value, 10);
+      currentSession.case1Open1 = open1;
+      currentSession.case1Open2 = open2;
+      currentSession.timeCase1 = Math.max(1, Math.round((Date.now() - stepStartTime) / 1000));
+      navigateToStep(5);
+    }
+
+    // Step 5: Submit Case 2 & Finish
+    async function finishAssessment() {
+      const q1 = document.querySelector('input[name="c2_q1"]:checked');
+      const q2 = document.querySelector('input[name="c2_q2"]:checked');
+      const open1 = document.getElementById('c2_open1').value.trim();
+      const open2 = document.getElementById('c2_open2').value.trim();
+      const honestyEl = document.querySelector('input[name="honesty"]:checked');
+
+      if (!q1 || !q2) {
+        showAlert('Iltimos, 17- va 18-savollarga javob tanlang.');
+        return;
+      }
+      if (open1.length < 3 || open2.length < 3) {
+        showAlert('Iltimos, 19- va 20-savollarga qisqacha yozma javob kiriting.');
+        return;
+      }
+      if (!honestyEl) {
+        showAlert('Iltimos, halollik nazorati savolini belgilang.');
+        return;
+      }
+
+      clearInterval(timerInterval);
+      currentSession.case2Auto = parseInt(q1.value, 10) + parseInt(q2.value, 10);
+      currentSession.case2Open1 = open1;
+      currentSession.case2Open2 = open2;
+      currentSession.honesty = honestyEl.value;
+      currentSession.timeCase2 = Math.max(1, Math.round((Date.now() - stepStartTime) / 1000));
+      currentSession.totalTime = Math.max(1, totalSeconds);
+
+      latestSubmission = { ...currentSession };
+
+      const records = getRecords();
+      records.push(latestSubmission);
+      saveRecords(records);
+
+      // Update Step 6 UI
+      document.getElementById('summaryStudentInfo').textContent =
+        `${latestSubmission.school} · ${latestSubmission.grade} · Kod: ${latestSubmission.studentId} (${latestSubmission.gender})`;
+      document.getElementById('resPirls1').textContent = latestSubmission.pirls1;
+      document.getElementById('resPirls2').textContent = latestSubmission.pirls2;
+      document.getElementById('resPirlsTotal').textContent = latestSubmission.pirlsTotal;
+      document.getElementById('resCaseAutoTotal').textContent = latestSubmission.case1Auto + latestSubmission.case2Auto;
+      document.getElementById('resTotalTime').textContent = formatTime(latestSubmission.totalTime);
+      document.getElementById('resHonestyTag').textContent = latestSubmission.honesty;
+
+      navigateToStep(6);
+      await syncToGoogleSheets(latestSubmission);
+    }
+
+    async function syncToGoogleSheets(record) {
+      const statusBox = document.getElementById('syncStatusBox');
+      const retryWrap = document.getElementById('retrySyncWrap');
+      statusBox.className = 'rounded-2xl p-4 text-sm font-bold border bg-navy-50 border-navy-100 text-navy-800 text-center';
+      statusBox.textContent = '⏳ Natijalar tadqiqotchining Google Sheets jadvaliga yuborilmoqda...';
+
+      const sheetsPayload = {
+        school: record.school,
+        grade: record.grade,
+        gender: record.gender,
+        studentId: record.studentId,
+        honesty: record.honesty,
+        pirls1: record.pirls1,
+        pirls2: record.pirls2,
+        pirlsTotal: record.pirlsTotal,
+        case1Auto: record.case1Auto,
+        case2Auto: record.case2Auto,
+        case1Open1: record.case1Open1,
+        case1Open2: record.case1Open2,
+        case2Open1: record.case2Open1,
+        case2Open2: record.case2Open2,
+        timeText1: record.timeText1,
+        timeText2: record.timeText2,
+        timeCase1: record.timeCase1,
+        timeCase2: record.timeCase2,
+        totalTime: record.totalTime
+      };
+
+      try {
+        const params = new URLSearchParams(sheetsPayload).toString();
+        await fetch(`${GOOGLE_SHEETS_URL}?${params}`, {
+          method: 'GET',
+          mode: 'no-cors',
+          keepalive: true
+        });
+        statusBox.className = 'rounded-2xl p-4 text-sm font-bold border bg-tealdeep-50 border-tealdeep-100 text-tealdeep-800 text-center';
+        statusBox.textContent = '✅ Natijalar tadqiqotchining Google Sheets bazasiga avtomatik yuborildi!';
+        retryWrap.classList.add('hidden');
+      } catch (err) {
+        statusBox.className = 'rounded-2xl p-4 text-sm font-bold border bg-amber-50 border-amber-200 text-amber-800 text-center';
+        statusBox.textContent = '⚠ Internet uzilishi sababli yuborilmadi. Quyidagi tugmani bosing yoki CSV faylni yuklab oling.';
+        retryWrap.classList.remove('hidden');
+      }
+    }
+
+    async function retryCloudSync() {
+      if (latestSubmission) {
+        await syncToGoogleSheets(latestSubmission);
+      }
+    }
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecords(arr) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+
+    function resetForNextStudent() {
+      document.getElementById('regForm').reset();
+      document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+      document.getElementById('c1_open1').value = '';
+      document.getElementById('c1_open2').value = '';
+      document.getElementById('c2_open1').value = '';
+      document.getElementById('c2_open2').value = '';
+      updateCodePrefix();
+      document.getElementById('timerBadge').classList.add('hidden');
+      navigateToStep(1);
+    }
+
+    // CSV Generation & Export
+    function buildCSVContent(records) {
+      const headers = [
+        'Sana', 'Maktab', 'Sinf', 'Jinsi', 'Oquvchi_ID', 'Mustaqillik',
+        'PIRLS_Matn1_8', 'PIRLS_Matn2_8', 'Jami_PIRLS_16',
+        'Keys1_Avto_6', 'Keys2_Avto_6',
+        'Rubrika_K1_1', 'Rubrika_K1_2', 'Rubrika_K2_1', 'Rubrika_K2_2',
+        'Jami_Transfer_24', 'Umumiy_Ball_40',
+        'Keys1_Ochiq1_Javob', 'Keys1_Ochiq2_Javob', 'Keys2_Ochiq1_Javob', 'Keys2_Ochiq2_Javob',
+        'Vaqt_Matn1_sek', 'Vaqt_Matn2_sek', 'Vaqt_Keys1_sek', 'Vaqt_Keys2_sek', 'Jami_Vaqt_sek'
+      ];
+
+      const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = records.map(r => {
+        const transferTotal = (r.case1Auto || 0) + (r.case2Auto || 0) + (r.r1_1 || 0) + (r.r1_2 || 0) + (r.r2_1 || 0) + (r.r2_2 || 0);
+        const grandTotal = (r.pirlsTotal || 0) + transferTotal;
+        return [
+          r.timestamp, r.school, r.grade, r.gender, r.studentId, r.honesty,
+          r.pirls1, r.pirls2, r.pirlsTotal,
+          r.case1Auto, r.case2Auto,
+          r.r1_1 || 0, r.r1_2 || 0, r.r2_1 || 0, r.r2_2 || 0,
+          transferTotal, grandTotal,
+          r.case1Open1, r.case1Open2, r.case2Open1, r.case2Open2,
+          r.timeText1, r.timeText2, r.timeCase1, r.timeCase2, r.totalTime
+        ].map(escapeCSV).join(',');
+      });
+
+      return '\uFEFF' + [headers.join(','), ...rows].join('\n');
+    }
+
+    function triggerDownload(csvText, filename) {
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSingleCSV() {
+      if (!latestSubmission) return;
+      const csv = buildCSVContent([latestSubmission]);
+      triggerDownload(csv, `HPT_${latestSubmission.studentId}.csv`);
+    }
+
+    function copyTelegramSummary() {
+      if (!latestSubmission) return;
+      const text =
+        `📊 HAYOT–PIRLS–TRANSFER Natija\n` +
+        `🏫 Maktab: ${latestSubmission.school} (${latestSubmission.grade})\n` +
+        `🆔 Kod: ${latestSubmission.studentId} | ${latestSubmission.gender}\n` +
+        `📘 A-kontur (PIRLS): ${latestSubmission.pirlsTotal}/16\n` +
+        `🧭 B-kontur (Avto): ${latestSubmission.case1Auto + latestSubmission.case2Auto}/12\n` +
+        `⏱ Vaqt: ${formatTime(latestSubmission.totalTime)} | ${latestSubmission.honesty}`;
+
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showAlert('Natija matni nusxalandi! Endi Telegramga yuborishingiz mumkin.');
+    }
+
+    // Admin Panel Functions
+    function openAdminPrompt() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.remove('hidden');
+      document.getElementById('pinInput').focus();
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function verifyPin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      if (pin === '2026') {
+        closePinModal();
+        renderAdminPanel();
+        document.getElementById('adminPanel').classList.remove('hidden');
+        document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        showAlert('Noto‘g‘ri PIN-kod kiritildi (standart kod: 2026).');
+      }
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('adminPanel').classList.add('hidden');
+    }
+
+    function updateRubricScore(recordId, field, val) {
+      const records = getRecords();
+      const idx = records.findIndex(r => r.id === recordId);
+      if (idx !== -1) {
+        records[idx][field] = val;
+        saveRecords(records);
+        renderAdminPanel();
+      }
+    }
+
+    function renderAdminPanel() {
+      const records = getRecords();
+      const clean = records.filter(r => String(r.honesty).startsWith('1'));
+      document.getElementById('statCount').textContent = records.length;
+      document.getElementById('statCleanCount').textContent = clean.length;
+
+      if (records.length > 0) {
+        const avgP = records.reduce((s, r) => s + (r.pirlsTotal || 0), 0) / records.length;
+        const avgT = records.reduce((s, r) => s + (r.case1Auto || 0) + (r.case2Auto || 0) + (r.r1_1 || 0) + (r.r1_2 || 0) + (r.r2_1 || 0) + (r.r2_2 || 0), 0) / records.length;
+        document.getElementById('statAvgPirls').textContent = avgP.toFixed(1);
+        document.getElementById('statAvgTransfer').textContent = avgT.toFixed(1);
+      } else {
+        document.getElementById('statAvgPirls').textContent = '0.0';
+        document.getElementById('statAvgTransfer').textContent = '0.0';
+      }
+
+      const list = document.getElementById('recordsList');
+      if (records.length === 0) {
+        list.innerHTML = '<p class="text-sm text-slate-500 text-center py-6">Hozircha lokal xotirada yozuvlar mavjud emas.</p>';
+        return;
+      }
+
+      list.innerHTML = records.slice().reverse().map(r => {
+        const renderBtns = (field, cur) => [0, 1, 2, 3].map(n =>
+          `<button type="button" onclick="updateRubricScore('${r.id}', '${field}', ${n})"
+            class="w-7 h-7 rounded-lg text-xs font-bold border ${cur === n ? 'bg-tealdeep-700 text-white border-tealdeep-700' : 'bg-white text-slate-700 border-slate-300'}">${n}</button>`
+        ).join('');
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3 text-xs sm:text-sm">
+            <div class="flex flex-wrap justify-between gap-2 font-bold text-navy-900">
+              <span>${r.school} · ${r.grade} · ${r.studentId} (${r.gender})</span>
+              <span>PIRLS: ${r.pirlsTotal}/16 | Avto-Keys: ${r.case1Auto + r.case2Auto}/12 | ${r.honesty}</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <div class="font-bold text-slate-700">15-savol (Kutubxona dalili):</div>
+                <p class="text-slate-600">${r.case1Open1}</p>
+                <div class="flex items-center gap-1.5 pt-1"><span>Rubrika (0–3):</span> ${renderBtns('r1_1', r.r1_1 || 0)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <div class="font-bold text-slate-700">16-savol (Muzey transferi):</div>
+                <p class="text-slate-600">${r.case1Open2}</p>
+                <div class="flex items-center gap-1.5 pt-1"><span>Rubrika (0–3):</span> ${renderBtns('r1_2', r.r1_2 || 0)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <div class="font-bold text-slate-700">19-savol (Ko‘chat dalili):</div>
+                <p class="text-slate-600">${r.case2Open1}</p>
+                <div class="flex items-center gap-1.5 pt-1"><span>Rubrika (0–3):</span> ${renderBtns('r2_1', r.r2_1 || 0)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1.5">
+                <div class="font-bold text-slate-700">20-savol (Xona guli transferi):</div>
+                <p class="text-slate-600">${r.case2Open2}</p>
+                <div class="flex items-center gap-1.5 pt-1"><span>Rubrika (0–3):</span> ${renderBtns('r2_2', r.r2_2 || 0)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportAllCSV() {
+      const records = getRecords();
+      if (records.length === 0) {
+        showAlert('Yuklash uchun ma’lumot topilmadi.');
+        return;
+      }
+      triggerDownload(buildCSVContent(records), `HAYOT_PIRLS_TRANSFER_Baza_${records.length}.csv`);
+    }
+
+    function clearAllRecords() {
+      localStorage.removeItem(STORAGE_KEY);
+      renderAdminPanel();
+    }
+  </script>
+</body>
+</html>
